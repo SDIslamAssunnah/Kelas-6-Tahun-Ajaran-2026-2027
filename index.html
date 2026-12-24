@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Progress Kelas 6</title>
@@ -132,7 +132,7 @@
 
     .progress-fill {
       height: 100%;
-      width: 25%;
+      width: 50%;
       background: linear-gradient(90deg, #1d4ed8, #3b82f6);
       border-radius: 999px;
       transition: width 0.4s ease;
@@ -264,7 +264,7 @@
     <div class="overall-progress">
       <div class="progress-label">
         <span>Progress Keseluruhan</span>
-        <span id="progress-text">1 / 4 Selesai (25%)</span>
+        <span id="progress-text">2 / 4 Selesai (50%)</span>
       </div>
       <div class="progress-track">
         <div id="progress-fill" class="progress-fill"></div>
@@ -285,14 +285,14 @@
         </a>
       </li>
 
-      <li class="rundown-item" data-status="progress">
+      <li class="rundown-item" data-status="done">
         <a href="https://tka.kemendikdasmen.go.id/tka-2026-sdsmp/" target="_blank" rel="noopener noreferrer">
           <div class="item-left">
             <span class="step-num">2</span>
             <span class="item-title">TKA</span>
           </div>
           <div class="item-right">
-            <span class="badge progress">Selesai</span>
+            <span class="badge done">Selesai</span>
             <span class="arrow-icon">↗</span>
           </div>
         </a>
@@ -327,6 +327,14 @@
   </main>
 
   <script>
+    // 1. Paksa reload jika browser memuat halaman dari Back-Forward Cache (bfcache)
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    // 2. Hitung progress otomatis
     const items = document.querySelectorAll('.rundown-item');
     const total = items.length;
     const done = document.querySelectorAll('.rundown-item[data-status="done"]').length;
